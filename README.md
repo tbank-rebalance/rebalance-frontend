@@ -13,6 +13,20 @@ npm run dev
 
 Приложение доступно на <http://localhost:3000>.
 
+## Backend API
+
+Браузер обращается к Next.js по относительному адресу `/api/backend/...`. Next.js убирает префикс и пересылает запрос в Spring Boot: например, `/api/backend/users/me` → `/users/me`.
+
+Скопируйте шаблон в `.env.local` и при необходимости измените `BACKEND_ORIGIN`:
+
+```sh
+cp -n .env.example .env.local
+```
+
+Без переменной используется локальный адрес из `next.config.ts`.
+
+Это origin backend без пути, доступный с сервера Next.js. Не добавляйте к переменной `NEXT_PUBLIC_`. После изменения перезапустите `npm run dev`; для production задайте адрес при `npm run build` и пересоберите приложение, если адрес изменился.
+
 ## Проверки
 
 | Команда             | Назначение                                                            |
