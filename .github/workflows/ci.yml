@@ -20,9 +20,12 @@ jobs:
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
       - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - run: npm run ci
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm ci
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
